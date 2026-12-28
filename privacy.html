@@ -33,6 +33,7 @@ a:focus-visible{outline:3px solid var(--studio);outline-offset:3px;border-radius
 .rows>div{padding:1rem 0}
 .rows>div+div{border-top:1px solid var(--line)}
 .rows p{margin:0}
+.rows p+p{margin-top:.6rem}
 .button{display:inline-block;background:var(--studio);color:var(--on);font-weight:600;text-decoration:none;border-radius:.875rem;padding:.8rem min(1.25rem,5.2vw);margin:.35rem 0 1rem;max-width:100%}
 .button:focus-visible{border-radius:.875rem}
 footer{color:var(--muted);font-size:.9375rem;padding-top:2.5rem;padding-bottom:3rem}
@@ -62,10 +63,12 @@ footer{color:var(--muted);font-size:.9375rem;padding-top:2.5rem;padding-bottom:3
 <h2 id="kept">What the app keeps</h2>
 <div class="rows">
 <div><h3>What you type or bring in</h3><p>Your sales, expenses, stock, bills and notes, and any names in them, stay in workbooks on your iPhone until you delete them. I can’t see them, and I can’t get them back if you lose them.</p></div>
-<div><h3>Photos and files you open</h3><p>They’re read on your iPhone. The app copies the tables you choose into a workbook, usually named after the file. It doesn’t change the photo or file, keep it or send it anywhere. It can’t see the rest of your photo library.</p></div>
-<div><h3>Your settings and plan</h3><p>The app remembers choices such as dark mode, and which Premium plan you have and its dates.</p></div>
+<div><h3>Things you delete</h3><p>When you delete a workbook, a sheet, a column or an entry, the app keeps a copy of the whole workbook on your iPhone for 30 days so you can bring it back. The first time you open the app after that, the copy is removed. To remove it sooner, go to Home, Manage, Recently deleted and tap Delete now. Entries that Undo took away are kept the same way. A library (all your workbooks together) that the app couldn’t open is kept there until you delete it.</p></div>
+<div><h3>Photos and files you open</h3><p>They’re read on your iPhone. The app copies the tables you choose into a workbook, usually named after the file. It doesn’t change the photo or file, keep it or send it anywhere. It can’t see the rest of your photo library. When you scan a paper list, the camera’s pictures are read on your iPhone too, and they aren’t kept.</p></div>
+<div><h3>Charts you add to your photos</h3><p>The first time you share a chart and tap Save Image, your iPhone asks if that’s OK. The app can then add the pictures you save. It can’t see any of your photos. To change your answer, open the Settings app, then Privacy &amp; Security.</p></div>
+<div><h3>Your settings and plan</h3><p>The app remembers choices such as dark mode, and which Premium plan you have and its dates. The plan is noted in your iPhone’s Keychain, and that note stays there if you delete the app. If you choose to update your stock by hand, the app remembers that choice on your iPhone.</p></div>
 </div>
-<p>If you back up your iPhone to iCloud or a computer, your workbooks are part of that backup. I can’t open it. Apple encrypts (scrambles) iCloud backups and keeps the key, so it can open them unless you’ve turned on Advanced Data Protection. <a href="https://support.apple.com/en-us/102651">Apple explains how it protects iCloud</a>. A backup on a computer is encrypted only if you choose that.</p>
+<p>If you back up your iPhone to iCloud or a computer, your workbooks are part of that backup, and so are the copies of things you deleted. I can’t open it. Apple encrypts (scrambles) iCloud backups and keeps the key, so it can open them unless you’ve turned on Advanced Data Protection. <a href="https://support.apple.com/en-us/102651">Apple explains how it protects iCloud</a>. A backup on a computer is encrypted only if you choose that.</p>
 
 <h2 id="customers">Your customers’ details</h2>
 <p>A workbook can hold details about other people, such as a customer’s name or what they owe you. You decide what goes in, and I don’t see it unless you send it to me. Looking after it is up to you.</p>
@@ -76,11 +79,11 @@ footer{color:var(--muted);font-size:.9375rem;padding-top:2.5rem;padding-bottom:3
 <div class="rows">
 <div><h3>You open the app or the Premium page</h3><p>The app asks Apple whether you have Premium each time you open it or come back to it, even if you use the free version. The Premium page also asks Apple for the prices.</p></div>
 <div><h3>You pick another currency for a workbook</h3><p>The app gets exchange rates from <a href="https://frankfurter.dev/#faq">Frankfurter</a>, a free public service. It doesn’t send your amounts, and Frankfurter can’t tell which currencies you picked. Frankfurter says it keeps no log of requests and doesn’t store internet addresses, apart from a small error log of faulty requests. The requests pass through a company called Cloudflare, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p></div>
-<div><h3>You read orders from your WooCommerce store</h3><p>The app connects to the store address you type, with the key you enter. It asks for order numbers, dates, status, totals, currency and refunds. It doesn’t ask for your customers’ names or contact details, and it doesn’t save the key.</p></div>
-<div><h3>You read a table from the web</h3><p>The app opens the link you type, once each time you ask. It doesn’t save the link.</p></div>
+<div><h3>You read orders from your WooCommerce store</h3><p>The app connects to the store address you type, with the key you enter. It asks for order numbers, dates, status, totals, currency and refunds. It doesn’t ask for your customers’ names or contact details. If your sheet has orders from that store already, it asks about those again, by their numbers. The app forgets the key when you close the import page. It never saves it.</p></div>
+<div><h3>You read a table from a link</h3><p>The app opens the link you paste, once each time you ask, and doesn’t save it. A Google Sheets link leads to docs.google.com and googleusercontent.com, which belong to Google. A Dropbox link leads to dropbox.com and dropboxusercontent.com, which belong to Dropbox. Any other link leads to the site in it. Any site can pass a link on to another one, and the app then tells you where the table came from.</p><p>A link can be private in itself, because whoever has it may be able to open the table. The app gives it only to the sites it leads to.</p></div>
 <div><h3>You pick a file or photo that’s stored online</h3><p>Your iPhone may download it first from iCloud or the service it’s in.</p></div>
 </div>
-<p>What those places do with a visit is covered by their own privacy policies. Apart from Apple and the places you choose, Frankfurter is the only service the app contacts. From what it publishes, it protects your information at least as well as this policy does. Any service I add later will have to do the same.</p>
+<p>What those places do with a visit is covered by their own privacy policies. Apart from Apple, the places you choose and those your links lead to, Frankfurter is the only service the app contacts. From what it publishes, it protects your information at least as well as this policy does. Any service I add later will have to do the same.</p>
 <p>The app doesn’t follow you across other apps or websites, and it has no other company’s code in it that could.</p>
 
 <h2 id="apple">What Apple tells me</h2>
@@ -96,15 +99,16 @@ footer{color:var(--muted);font-size:.9375rem;padding-top:2.5rem;padding-bottom:3
 <p>I delete help emails a year after our last message, or sooner if you ask, unless I need one for a legal reason. <a href="https://policies.google.com/technologies/retention">Google says</a> it can take up to six months to clear deleted mail from its backups.</p>
 
 <h2 id="share">When you share or export</h2>
-<p>A file goes only where you send it. It has no password, so anyone who has it can read it. An Excel file of a workbook includes every sheet and column. A backup file includes all your workbooks.</p>
+<p>A file goes only where you send it. It has no password, so anyone who has it can read it. An Excel file of a workbook includes every sheet and column. A backup file includes all your workbooks. To send a file, the app first makes a copy on your iPhone, and deletes that copy when you’re done.</p>
 
 <h2 id="delete">Deleting your information</h2>
-<p>You can delete entries, sheets and whole workbooks in the app. It always keeps at least one workbook, so to remove everything, delete the app.</p>
+<p>You can delete entries, sheets and whole workbooks in the app. What you delete stays in Recently deleted for 30 days, unless you tap Delete now there. The app always keeps at least one workbook, so to remove them all, delete the app. If you have Premium, the note about your plan stays on the iPhone.</p>
 <p>Your iPhone’s backups keep their copies until a newer backup replaces them or you delete them. Files you’ve saved stay until you delete them. If you sent someone a file, only they can delete their copy.</p>
 <p>Deleting the app doesn’t cancel Premium. <a href="index.html#cancel">Here’s how to cancel</a>.</p>
 
 <h2 id="children">Children</h2>
 <p>Row &amp; Tell is made mostly for people running a small business. It isn’t meant for children. If a child has written to me, tell me and I’ll delete the email.</p>
+<p>In some places, such as California and Texas, the law makes every app ask your iPhone for your age range, such as 18 or older, when you first open the app. Where that’s the law, Row &amp; Tell asks. It works the same whatever the answer is. It remembers that it asked, but doesn’t keep the answer or send it to me or anyone else.</p>
 
 <h2 id="rights">Your rights</h2>
 <p>Apart from Apple’s reports, which don’t name you, all I have about you is what you’ve sent me. Wherever you live, you can ask me for a copy. You can also ask me to correct it, delete it, limit how I use it or send it to someone else. It’s free, and I’ll answer within a month.</p>
